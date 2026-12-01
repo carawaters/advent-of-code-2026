@@ -1,8 +1,17 @@
 from numpy import loadtxt, unique, prod
+from sys import argv
 
-data_path = r'day1/data/test.txt'
+data_path = argv[1]  # Get the data file path from command line arguments
 
 def top_three_counts(arr):
+    """Finds the top three most frequent codes in the given array and their counts.
+
+    Args:
+        arr (np.array): The input array of codes.
+
+    Returns:
+        tuple: A tuple containing the top three codes and their counts.
+    """
     codes, counts = unique(arr, return_counts=True)
     sorted_indices = counts.argsort()[::-1]
     top_three_codes = codes[sorted_indices][:3]
