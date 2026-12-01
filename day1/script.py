@@ -2,27 +2,35 @@ from numpy import loadtxt, unique, prod
 from sys import argv
 
 data_path = argv[1]  # Get the data file path from command line arguments
+order = argv[2] if len(argv) > 2 else 'desc'  # Get the order from command line arguments, default to 'desc'
 
-def top_three_counts(arr):
-    """Finds the top three most frequent codes in the given array and their counts.
+def three_counts(arr, order='desc'):
+    """Finds the top or bottom three most frequent codes in the given array and their counts.
 
     Args:
         arr (np.array): The input array of codes.
 
     Returns:
-        tuple: A tuple containing the top three codes and their counts.
+        tuple: A tuple containing the three codes and their counts.
     """
     codes, counts = unique(arr, return_counts=True)
     sorted_indices = counts.argsort()[::-1]
-    top_three_codes = codes[sorted_indices][:3]
-    top_three_counts = counts[sorted_indices][:3]
-    return top_three_codes, top_three_counts
+    if order == 'asc':
+        sorted_indices = counts.argsort()
+    three_codes = codes[sorted_indices][:3]
+    three_counts = counts[sorted_indices][:3]
+    return three_codes, three_counts
 
 data = loadtxt(data_path, delimiter=' ', dtype=int)
 
-top_codes, top_counts = top_three_counts(data)
+top_codes, top_counts = three_counts(data, order=order)
 multiply_top_three = prod(top_codes)
 
-print("Top three codes:", top_codes)
-print("Top three counts:", top_counts)
-print("Product of top three codes:", multiply_top_three)
+if order == 'desc':
+    str_order = "Top"
+else:
+    str_order = "Bottom"
+
+print(f"{str_order} three codes:", top_codes)
+print(f"{str_order} three counts:", top_counts)
+print(f"Product of {str_order} three codes:", multiply_top_three)
