@@ -18,7 +18,6 @@ for i in range(len(instr)):
     match = False
     
     while not match:
-        print(string_path, counter)
         popped = string_path.pop(0)
         counter += 1
         if popped == instr[i]:
